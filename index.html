@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="NetPuff Sentinel — Prototipo conceptual de sistema de detección de tráfico artificial mediante Machine Learning. Universidad Andina del Cusco, 2026."/>
+  <title>NetPuff Sentinel — Prototipo</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/erp.css"/>
+  <link rel="stylesheet" href="css/laboratory.css"/>
+  <link rel="stylesheet" href="css/ai-engine.css"/>
+  <link rel="stylesheet" href="css/sentinel.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+
+<!-- ===== APP ROOT ===== -->
+<div id="app">
+
+  <!-- TOP NAV -->
+  <nav id="topnav">
+    <button class="topnav-icon-btn mobile-menu-btn" onclick="NPS.App.toggleMobileSidebar()" aria-label="Menú">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <a class="topnav-logo" href="#portal" onclick="NPS.Router.navigate('portal')">
+      <div class="topnav-logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="topnav-logo-name">NetPuff Sentinel</div>
+        <div class="topnav-logo-sub">Sistema de Detección ML</div>
+      </div>
+    </a>
+
+    <!-- Module switcher -->
+    <div class="module-switcher" id="module-switcher">
+      <button class="module-btn" data-module="erp" onclick="NPS.Router.navigate('erp')">
+        <div class="module-dot" style="background:#3b82f6"></div>
+        <span>Nexora ERP</span>
+      </button>
+      <button class="module-btn" data-module="lab" onclick="NPS.Router.navigate('lab')">
+        <div class="module-dot" style="background:#14b8a6"></div>
+        <span>LAB</span>
+      </button>
+      <button class="module-btn" data-module="ai" onclick="NPS.Router.navigate('ai')">
+        <div class="module-dot" style="background:#8b5cf6"></div>
+        <span>AI Engine</span>
+      </button>
+      <button class="module-btn" data-module="sentinel" onclick="NPS.Router.navigate('sentinel')">
+        <div class="module-dot" style="background:#2563eb"></div>
+        <span>Sentinel</span>
+      </button>
+    </div>
+
+    <div class="topnav-spacer"></div>
+
+    <div class="topnav-actions">
+      <!-- Demo button -->
+      <button id="demo-launch-btn" onclick="NPS.Demo.launchDemo()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        DEMO GUIADA
+      </button>
+
+      <!-- Theme toggle -->
+      <button class="topnav-icon-btn" id="theme-toggle-btn" onclick="NPS.App.toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+
+      <!-- Notifications -->
+      <div class="dropdown">
+        <button class="topnav-icon-btn" onclick="NPS.App.toggleNotifDropdown()" aria-label="Notificaciones" style="position:relative">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <div class="notif-badge" id="notif-badge" style="display:none">0</div>
+        </button>
+        <div class="dropdown-menu hidden" id="notif-dropdown">
+          <div id="notif-items"></div>
+        </div>
+      </div>
+
+      <!-- User avatar -->
+      <div class="user-avatar" onclick="NPS.Router.navigate('sentinel/settings')" title="Configuración" aria-label="Perfil">
+        NP
+      </div>
+    </div>
+  </nav>
+
+  <!-- BODY LAYOUT -->
+  <div id="body-layout">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" style="display:none"></aside>
+
+    <!-- SIDEBAR OVERLAY (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="NPS.App.closeMobileSidebar()"></div>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" role="main">
+      <!-- Views render here -->
+      <div class="flex items-center justify-center" style="height:100%;min-height:400px;flex-direction:column;gap:1rem">
+        <div class="text-muted text-sm">Cargando NetPuff Sentinel...</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- MODAL CONTAINER (dynamic) -->
+
+<!-- PROTOTYPE BADGE -->
+<div class="prototype-badge" aria-label="Aviso">PROTOTIPO CONCEPTUAL — DATOS SIMULADOS</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="js/store.js"></script>
+<script src="js/router.js"></script>
+<script src="js/simulator.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/erp.js"></script>
+<script src="js/laboratory.js"></script>
+<script src="js/ai-engine.js"></script>
+<script src="js/sentinel.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+// Extra app utilities
+window.NPS = window.NPS || {};
+
+// Mobile sidebar
+NPS.App = NPS.App || {};
+NPS.App.toggleMobileSidebar = function() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  if (!sidebar) return;
+  sidebar.classList.toggle('mobile-open');
+  overlay?.classList.toggle('show');
+};
+NPS.App.closeMobileSidebar = function() {
+  document.getElementById('sidebar')?.classList.remove('mobile-open');
+  document.getElementById('sidebar-overlay')?.classList.remove('show');
+};
+
+// Notification dropdown
+NPS.App.toggleNotifDropdown = function() {
+  const dd = document.getElementById('notif-dropdown');
+  if (!dd) return;
+  const isHidden = dd.classList.contains('hidden');
+  if (isHidden) {
+    // Populate
+    const alerts = (NPS.Store.getState('alerts')||[]).filter(a=>a.status==='Nueva').slice(0,5);
+    const itemsEl = document.getElementById('notif-items');
+    if (itemsEl) {
+      if (alerts.length === 0) {
+        itemsEl.innerHTML = '<div class="dropdown-item text-muted text-xs">Sin notificaciones</div>';
+      } else {
+        itemsEl.innerHTML = alerts.map(a=>`<div class="dropdown-item" onclick="NPS.Router.navigate('sentinel/alerts');NPS.App.toggleNotifDropdown()">
+          <span class="badge badge-${a.priority==='CRÍTICA'?'red':'orange'} text-xs">${a.priority}</span>
+          <span class="text-xs">${a.message.substring(0,40)}...</span>
+        </div>`).join('');
+      }
+    }
+  }
+  dd.classList.toggle('hidden');
+  // Close on outside click
+  if (!dd.classList.contains('hidden')) {
+    setTimeout(() => document.addEventListener('click', function handler(e) {
+      if (!dd.contains(e.target)) { dd.classList.add('hidden'); document.removeEventListener('click', handler); }
+    }), 10);
+  }
+};
+</script>
+
+</body>
+</html>
